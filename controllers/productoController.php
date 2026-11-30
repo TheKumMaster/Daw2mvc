@@ -25,18 +25,56 @@ class productoController {
     }
 }
 
+public function api() {
+    header('Content-Type: application/json; charset=utf-8');
+    $funcion = $_GET['funcion'] ?? '';
 
-    // public function api() {
-    //     $metodo = $_SERVER['REQUEST_METHOD'];
+    if ($funcion === 'todos') {
+        $result = ProductoDAO::getAll();
+        $productos = [];
+        while ($row = $result->fetch_assoc()) {
+            $productos[] = $row;
+        }
+        echo json_encode($productos);
+        exit();
+    }
 
-    //     if($metodo == "GET"){
-    //         if($_GET['funcion'] == "todos"){
-    //             $productos = ProductoDAO::getAllJson();
-    //         }
-    //     }else if($metodo == "POST"){
+    $data = json_decode(file_get_contents('php://input'), true);
 
-    //     }
-    //     //echo json_encode("Hola nigga");
-    // }
+    if ($funcion === 'crear') {
+        $ok = ProductoDAO::create(
+            (int)$data['categoria_id'],
+            $data['nombre'],
+            $data['descripcion'],
+            (float)$data['precio'],
+            $data['imagen'],
+            isset($data['activo']) ? (int)$data['activo'] : 1
+        );
+        echo json_encode(['ok' => $ok]);
+        exit();
+    }
 
+    if ($funcion === 'editar') {
+        $ok = ProductoDAO::update(
+            (int)$data['id'],
+            (int)$data['categoria_id'],
+            $data['nombre'],
+            $data['descripcion'],
+            (float)$data['precio'],
+            $data['imagen'],
+            isset($data['activo']) ? (int)$data['activo'] : 1
+        );
+        echo json_encode(['ok' => $ok]);
+        exit();
+    }
+
+    if ($funcion === 'eliminar') {
+        $ok = ProductoDAO::delete((int)$data['id']);
+        echo json_encode(['ok' => $ok]);
+        exit();
+    }
+
+    echo json_encode(['error' => 'Función no válida']);
+    exit();
+}
 ?>

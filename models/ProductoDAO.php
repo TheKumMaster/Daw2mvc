@@ -43,5 +43,32 @@ class ProductoDAO {
         }
         return $productos;
     }
+
+    public static function create($categoria_id, $nombre, $descripcion, $precio, $imagen, $activo = 1) {
+    $con = DataBase::connect();
+    $stmt = $con->prepare("INSERT INTO productos (categoria_id, nombre, descripcion, precio, imagen, activo) VALUES (?, ?, ?, ?, ?, ?)");
+    $stmt->bind_param("issdsi", $categoria_id, $nombre, $descripcion, $precio, $imagen, $activo);
+    $ok = $stmt->execute();
+    $con->close();
+    return $ok;
+    }
+
+    public static function update($id, $categoria_id, $nombre, $descripcion, $precio, $imagen, $activo = 1) {
+        $con = DataBase::connect();
+        $stmt = $con->prepare("UPDATE productos SET categoria_id = ?, nombre = ?, descripcion = ?, precio = ?, imagen = ?, activo = ? WHERE id = ?");
+        $stmt->bind_param("issdsii", $categoria_id, $nombre, $descripcion, $precio, $imagen, $activo, $id);
+        $ok = $stmt->execute();
+        $con->close();
+        return $ok;
+    }
+
+    public static function delete($id) {
+        $con = DataBase::connect();
+        $stmt = $con->prepare("DELETE FROM productos WHERE id = ?");
+        $stmt->bind_param("i", $id);
+        $ok = $stmt->execute();
+        $con->close();
+        return $ok;
+    }
 }
 ?>
