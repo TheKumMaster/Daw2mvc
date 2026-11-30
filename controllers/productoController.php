@@ -23,7 +23,7 @@ class productoController {
             exit;
         }
     }
-}
+
 
 public function api() {
     header('Content-Type: application/json; charset=utf-8');
@@ -76,5 +76,6 @@ public function api() {
 
     echo json_encode(['error' => 'Función no válida']);
     exit();
+}
 }
 ?>
