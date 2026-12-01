@@ -88,3 +88,102 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 </script>
+<?php
+require_once 'models/ProductoDAO.php';
+$destacados = ProductoDAO::getAll();
+?>
+
+<section class="container-fluid px-4 px-lg-5 my-5 py-3">
+    <div class="d-flex justify-content-between align-items-baseline mb-4">
+        <h2 class="text-uppercase fw-bold text-white mb-0">Lo más pedido</h2>
+        <a href="<?= url ?>?controller=producto&action=index" class="text-white-50 text-decoration-none fw-semibold small">
+            Ver todo &#8594;
+        </a>
+    </div>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        <?php if (isset($destacados) && is_object($destacados) && $destacados->num_rows > 0): ?>
+            <?php $contador = 0; ?>
+            <?php while ($plato = $destacados->fetch_object()): ?>
+                <?php if ($contador >= 4) break; $contador++; ?>
+                <div class="col">
+                    <a href="<?= url ?>?controller=producto&action=show&id=<?= $plato->id ?>" class="text-decoration-none d-block jager-card">
+                        <div class="jager-img-box rounded-4 overflow-hidden position-relative d-flex align-items-center justify-content-center p-4">
+                            <?php $img = !empty($plato->imagen) ? $plato->imagen : 'default.png'; ?>
+                            <img src="<?= url ?>assets/img/<?= htmlspecialchars($img) ?>"
+                                 class="jager-img"
+                                 alt="<?= htmlspecialchars($plato->nombre) ?>">
+
+                            <span class="jager-bag-icon d-flex align-items-center justify-content-center rounded-circle">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                                </svg>
+                            </span>
+                        </div>
+
+                        <div class="pt-3 text-start">
+                            <h6 class="text-uppercase fw-bold text-white mb-1 lh-sm">
+                                <?= htmlspecialchars($plato->nombre) ?>
+                            </h6>
+                            <p class="text-white-50 fw-semibold small mb-0">
+                                €<?= number_format($plato->precio, 2, ',', '.') ?>
+                            </p>
+                        </div>
+                    </a>
+                </div>
+            <?php endwhile; ?>
+        <?php endif; ?>
+    </div>
+</section>
+
+<section class="container-fluid px-4 px-lg-5 my-5">
+    <div class="row g-4">
+        <div class="col-12 col-md-4">
+            <div class="card product-card border-0 text-white rounded-4 p-4 h-100">
+                <span class="text-yeahger fw-bold text-uppercase small mb-2">01 / A tu gusto</span>
+                <h4 class="fw-bold text-uppercase mb-2">100% Personalizable</h4>
+                <p class="text-white-50 mb-0">
+                    Añade extras o quita los ingredientes que no te gusten en cualquier plato al instante.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="card product-card border-0 text-white rounded-4 p-4 h-100">
+                <span class="text-yeahger fw-bold text-uppercase small mb-2">02 / Sabor único</span>
+                <h4 class="fw-bold text-uppercase mb-2">Receta de la casa</h4>
+                <p class="text-white-50 mb-0">
+                    Ingredientes seleccionados, salsas propias y carne preparada a la parrilla en el momento.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="card product-card border-0 text-white rounded-4 p-4 h-100">
+                <span class="text-yeahger fw-bold text-uppercase small mb-2">03 / Sin esperas</span>
+                <h4 class="fw-bold text-uppercase mb-2">Pedido rápido</h4>
+                <p class="text-white-50 mb-0">
+                    Monta tu carrito desde la web y confirma tu pedido en segundos sin complicaciones.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container-fluid px-4 px-lg-5 my-5 pb-4">
+    <div class="home-cta rounded-4 p-4 p-lg-5 d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4">
+        <div>
+            <h2 class="text-uppercase fw-bold text-white mb-2">¿Hambre de verdad?</h2>
+            <p class="text-white mb-0 opacity-75">
+                Explora nuestra carta completa de burgers, hot dogs y acompañamientos.
+            </p>
+        </div>
+        <div>
+            <a href="<?= url ?>?controller=producto&action=index" class="btn btn-light rounded-pill px-5 py-3 fw-bold text-uppercase hero-btn">
+                Ir a la Carta
+            </a>
+        </div>
+    </div>
+</section>

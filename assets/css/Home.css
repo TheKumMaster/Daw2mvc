@@ -172,3 +172,7 @@ nav {
         bottom: 85px;
     }
 }
+.home-cta {
+    background: linear-gradient(135deg, #C35317 0%, #8f390c 100%);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
