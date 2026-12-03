@@ -38,7 +38,23 @@
                     </a>
                 </div>
             </div>
-
+            <div class="carousel-item h-100">
+                <video class="hero-video" muted playsinline>
+                    <source src="<?= url ?>assets/video/video3.mp4" type="video/mp4">
+                </video>
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1 class="display-4 fw-bold text-uppercase text-white lh-1 mb-3">
+                        HAZ BUENOS<br>RECUERDOS
+                    </h1>
+                    <p class="text-white-50 fs-6 mb-4">
+                        Con nuestro ambiente y nuestra calidad en bebidas.
+                    </p>
+                    <a href="<?= url ?>?controller=producto&action=index" class="btn btn-light rounded-3 px-4 py-3 fw-bold text-uppercase hero-btn">
+                        Pedir Ahora
+                    </a>
+                </div>
+            </div>
         </div>
 
         <div class="hero-controls d-flex align-items-center gap-3">
@@ -49,6 +65,7 @@
             <div class="carousel-indicators position-static m-0 gap-2">
                 <button type="button" data-bs-target="#heroVideoCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
                 <button type="button" data-bs-target="#heroVideoCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#heroVideoCarousel" data-bs-slide-to="2"></button>
             </div>
 
             <button class="hero-arrow" type="button" data-bs-target="#heroVideoCarousel" data-bs-slide="next" aria-label="Siguiente">

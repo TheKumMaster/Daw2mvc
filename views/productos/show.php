@@ -55,7 +55,7 @@
                     </div>
 
                     <div class="product-show-actions">
-                        <button type="submit" class="btn-add-cart">Añadir al Carrito</button>
+                        <button type="submit" class="btn-anadir-carrito">Añadir al Carrito</button>
                         <a href="<?= url ?>?controller=producto&action=index" class="btn-back-menu">← Volver al Menú</a>
                     </div>
                 </form>
